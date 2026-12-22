@@ -1,0 +1,355 @@
+﻿:root {
+  --bg: #fdfaf5;
+  --surface: #ffffff;
+  --ink: #1d2229;
+  --muted: #5b6470;
+  --border: #e6dfd3;
+  --primary: #c84b28;
+  --primary-hover: #a83b1c;
+  --primary-soft: #fff1ec;
+  --gold-accent: #b47b14;
+  --gold-bg: #fff8e6;
+  --gold-border: #e6be6a;
+  --radius: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.hero {
+  background: linear-gradient(135deg, #221d1a 0%, #3b271d 60%, #5c2c1b 100%);
+  color: #ffffff;
+  padding: 3rem 1.25rem;
+}
+
+.hero-inner,
+.main-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6b28b;
+}
+
+.hero h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  margin: 0 0 1.25rem;
+  max-width: 62ch;
+  color: #eadfd7;
+}
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.9rem;
+  color: #f7efe8;
+}
+
+.fav-summary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  min-width: 220px;
+  max-width: 270px;
+}
+
+.fav-label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f6b28b;
+  font-weight: 700;
+}
+
+.fav-count {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.fav-list-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #e8ddd5;
+}
+
+.main-wrap {
+  padding: 2.25rem 1.25rem 3.5rem;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--primary);
+}
+
+.pill-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sort-control select {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ticket-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(29, 34, 41, 0.08);
+}
+
+.ticket-card.is-featured {
+  border: 2px solid var(--gold-border);
+  background: linear-gradient(180deg, var(--gold-bg) 0%, var(--surface) 28%);
+  box-shadow: 0 14px 30px rgba(180, 123, 20, 0.14);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.featured-badge {
+  background: var(--gold-accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.tier-label {
+  background: #f2ede4;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+}
+
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fav-btn.is-favourited {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.tier-name {
+  margin: 0 0 0.25rem;
+  font-size: 1.45rem;
+}
+
+.tier-tagline {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.price-note {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.tier-description {
+  margin: 0 0 1.15rem;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.benefits-list {
+  margin: 0 0 1.5rem;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.card-actions {
+  margin-top: auto;
+}
+
+.cta-btn {
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cta-btn:hover {
+  background: #323a45;
+}
+
+.cta-featured {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.cta-featured:hover {
+  background: var(--primary-hover);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 960px) {
+  .tiers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .fav-summary {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .tiers-grid {
+    grid-template-columns: 1fr;
+  }
+}
